@@ -1,0 +1,260 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --bg-canvas: #0b101e;
+  --bg-surface: #131b2e;
+  --bg-surface-elevated: #1b263f;
+  --border-subtle: rgba(226, 232, 240, 0.1);
+  --border-strong: rgba(226, 232, 240, 0.22);
+  --text-primary: #f1f5f9;
+  --text-secondary: #a8b7cc;
+  --text-muted: #8b9bb4;
+  --accent-gold: #f5c451;
+  --accent-gold-ink: #0b101e;
+  --accent-indigo: #818cf8;
+  --semantic-success: #34d399;
+  --semantic-danger: #fb7185;
+}
+
+html.high-contrast {
+  --bg-canvas: #050811;
+  --bg-surface: #0e1526;
+  --bg-surface-elevated: #17223b;
+  --border-subtle: rgba(241, 245, 249, 0.34);
+  --border-strong: rgba(241, 245, 249, 0.65);
+  --text-primary: #ffffff;
+  --text-secondary: #dbe4f0;
+  --text-muted: #c2d0e3;
+  --accent-gold: #ffd166;
+  --accent-indigo: #a5b4fc;
+}
+
+html {
+  font-family: var(--font-sans);
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Accessible Focus Rings (WCAG 2.1 AA/AAA) */
+*:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 2px;
+}
+
+/* Display typography optical balance */
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Safe area bottom padding for mobile devices */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+/* Compositor-only subtle animations */
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes starBurst {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.4);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--tx), var(--ty)) scale(1.15);
+  }
+}
+
+@keyframes orbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes zenBreathe {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.78;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes chargeFlow {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+@keyframes chargePulse {
+  0%,
+  100% {
+    opacity: 0.75;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+}
+
+@keyframes floatUpReward {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 6px) scale(0.85);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -8px) scale(1.08);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -34px) scale(0.95);
+  }
+}
+
+@keyframes ignitionRing {
+  0% {
+    opacity: 0.95;
+    transform: scale(0.4);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(3.2);
+  }
+}
+
+.animate-twinkle {
+  animation: twinkle 4.5s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.animate-star-burst {
+  animation: starBurst 650ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-orbit-slow {
+  animation: orbitSpin 26s linear infinite;
+}
+
+.animate-orbit-medium {
+  animation: orbitSpin 16s linear infinite;
+}
+
+.animate-orbit-reverse {
+  animation: orbitSpinReverse 34s linear infinite;
+}
+
+.animate-zen-breathe {
+  animation: zenBreathe 6s ease-in-out infinite;
+}
+
+.animate-charge-flow {
+  animation: chargeFlow 1.9s linear infinite;
+}
+
+.animate-charge-pulse {
+  animation: chargePulse 1.6s ease-in-out infinite;
+}
+
+.animate-float-reward {
+  animation: floatUpReward 950ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-ignition-ring {
+  animation: ignitionRing 850ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Honor both OS prefers-reduced-motion and in-app toggle */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html.reduce-motion *,
+html.reduce-motion *::before,
+html.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.45);
+}
